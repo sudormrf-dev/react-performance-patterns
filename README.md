@@ -57,6 +57,7 @@ function ItemList({ items }: { items: Item[] }) {
 - Subscribing to external systems (WebSockets, Redux, RxJS)
 - Using mutable refs that escape React's model
 - Passing callbacks to third-party components that compare by reference
+- Running expensive pure computations (e.g., sorting / grouping large datasets) — the compiler eliminates unnecessary re-renders, but it still re-executes the computation on every render it does allow; `useMemo` skips the work entirely when inputs have not changed
 
 ---
 
@@ -82,7 +83,7 @@ Does the value cross a React boundary into an external system?
 | Pattern | React 18 | React 19 |
 |---------|----------|----------|
 | Prevent re-renders | `memo()` + `useMemo` + `useCallback` on every component | Compiler handles function components automatically |
-| Derived values | `useMemo(() => compute(x), [x])` everywhere | Write `const y = compute(x)` — compiler memoizes |
+| Derived values | `useMemo(() => compute(x), [x])` everywhere | Write `const y = compute(x)` — compiler memoizes; still use `useMemo` explicitly for expensive computations (sort, filter on large arrays) |
 | Stable callbacks | `useCallback((v) => set(v), [set])` everywhere | Compiler inlines stable callbacks |
 | External subscriptions | Manual `useCallback` | Still manual — compiler can't see external systems |
 | Class components | Manual `memo` / `PureComponent` | Still manual — compiler skips class components |
