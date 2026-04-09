@@ -147,8 +147,10 @@ export function IndependentSections({
 // ---------------------------------------------------------------------------
 // PATTERN 3 — Selective hydration priority
 //
-// React 19 hydrates Suspense boundaries in order, but if the user interacts
+// React 18+ hydrates Suspense boundaries in order, but if the user interacts
 // with a not-yet-hydrated boundary, React prioritises it.
+// This behaviour (selective hydration) was introduced in React 18 alongside
+// renderToPipeableStream and remains unchanged in React 19.
 // Document this behaviour with a concrete example.
 // ---------------------------------------------------------------------------
 
@@ -157,8 +159,9 @@ export function IndependentSections({
  * boundary.  If the user clicks the search box before hydration completes,
  * React will hydrate it first, ahead of other boundaries.
  *
- * No code change is needed — React 19 handles this automatically when each
+ * No code change is needed — React 18+ handles this automatically when each
  * interactive section has its own Suspense boundary.
+ * (Selective hydration was introduced in React 18 via renderToPipeableStream.)
  *
  * @example
  * <SelectiveHydrationDemo
@@ -175,7 +178,7 @@ export function SelectiveHydrationDemo({
 }): ReactNode {
   return (
     <div>
-      {/* React 19 prioritises hydrating this boundary if the user interacts */}
+      {/* React 18+ prioritises hydrating this boundary if the user interacts */}
       <Suspense fallback={<div aria-label="Loading search" />}>
         {searchComponent}
       </Suspense>

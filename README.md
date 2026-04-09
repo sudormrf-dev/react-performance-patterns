@@ -88,9 +88,9 @@ Does the value cross a React boundary into an external system?
 | Class components | Manual `memo` / `PureComponent` | Still manual — compiler skips class components |
 | List virtualization | Library + manual memo on row component | Library (DOM node count) + compiler (row renders) |
 | Bundle splitting | `React.lazy` + `Suspense` | Same — unchanged in React 19 |
-| SSR hydration | `useEffect` defer + `useId` | Same, better error messages |
+| SSR hydration | `useEffect` defer + `useId` | Same API, better hydration error messages |
 | Data fetching | `useEffect` + loading state | `use(promise)` + `Suspense` |
-| Streaming SSR | `renderToPipeableStream` | Same API, improved selective hydration |
+| Streaming SSR | `renderToPipeableStream` | Same API — selective hydration was introduced in React 18, unchanged in 19 |
 
 ---
 
