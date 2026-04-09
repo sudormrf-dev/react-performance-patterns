@@ -20,6 +20,7 @@ import {
   lazy,
   Suspense,
   useCallback,
+  useMemo,
   useRef,
   type ComponentType,
   type ReactNode,
@@ -117,12 +118,13 @@ export function FeatureGate({
   fallback: ReactNode;
   loadingFallback?: ReactNode;
 }): ReactNode {
-  if (!enabled) return fallback;
+  // ✅ Memoize the lazy component so React.lazy is only called once per
+  // unique `lazyComponent` reference.  Calling lazy() on every render
+  // creates a new component type each time, which causes React to unmount
+  // and remount the tree, losing all state.
+  const Lazy = useMemo(() => lazy(lazyComponent), [lazyComponent]);
 
-  // lazy() is called here — React.lazy deduplicates by reference so this is
-  // safe as long as `lazyComponent` is stable (defined at module scope or
-  // wrapped in useCallback / useMemo).
-  const Lazy = lazy(lazyComponent);
+  if (!enabled) return fallback;
 
   return (
     <Suspense fallback={loadingFallback}>

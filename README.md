@@ -143,7 +143,7 @@ git clone https://github.com/OWNER/react-performance-patterns
 cd react-performance-patterns
 npm install
 npm run typecheck  # TypeScript strict mode
-npm test           # vitest — 30+ assertions, no DOM needed
+npm test           # vitest — 76+ assertions, no DOM needed
 ```
 
 ---

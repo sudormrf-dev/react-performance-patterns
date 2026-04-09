@@ -77,8 +77,6 @@ export function computeVirtualItems(
     offsets[i + 1] = offsets[i]! + estimateSize(i);
   }
 
-  const totalSize = offsets[count] ?? 0;
-
   // Binary search for start index
   let startIndex = 0;
   let lo = 0;
@@ -114,10 +112,7 @@ export function computeVirtualItems(
     });
   }
 
-  return { items, totalSize }.items;
-
-  // Satisfy noUnusedLocals — totalSize is exposed via the hook below
-  void totalSize;
+  return items;
 }
 
 /**
